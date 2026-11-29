@@ -58,5 +58,41 @@ public class Main {
                 if (gestor.buscarSensor("S999") == null) {
                         System.out.println("Sensor S999 no encontrado.");
                 }
+
+                System.out.println("\n=== SEGUNDA ITERACIÓN ===");
+
+                System.out.println("\n--- ACTUALIZACIÓN DE VALORES ---");
+
+                System.out.println("Actualizar S001 a 23.5: "
+                                + gestor.actualizarValor("S001", "23.5"));
+
+                System.out.println("Actualizar S002 a 65.0: "
+                                + gestor.actualizarValor("S002", "65.0"));
+
+                System.out.println("Nueva lectura S001 a 25.8: "
+                                + gestor.actualizarValor("S001", "25.8"));
+
+                System.out.println("\n--- VALIDACIÓN DE VALORES ---");
+
+                System.out.println("Valor no numérico: "
+                                + gestor.actualizarValor("S001", "abc"));
+
+                System.out.println("Valor vacío: "
+                                + gestor.actualizarValor("S001", ""));
+
+                System.out.println("Valor infinito: "
+                                + gestor.actualizarValor("S001", "Infinity"));
+
+                System.out.println("Valor NaN: "
+                                + gestor.actualizarValor("S001", "NaN"));
+
+                System.out.println("Sensor inexistente S999: "
+                                + gestor.actualizarValor("S999", "20.0"));
+
+                System.out.println("\n--- CONSULTA DE ÚLTIMAS LECTURAS ---");
+
+                for (Sensor sensor : gestor.listarSensores()) {
+                        System.out.println(sensor);
+                }
         }
 }

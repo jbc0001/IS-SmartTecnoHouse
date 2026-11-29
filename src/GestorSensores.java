@@ -38,6 +38,29 @@ public class GestorSensores {
         return new ArrayList<>(sensores);
     }
 
+    public boolean actualizarValor(String id, String valor) {
+
+        Sensor sensor = buscarSensor(id);
+
+        if (sensor == null || campoVacio(valor)) {
+            return false;
+        }
+
+        try {
+            double valorNumerico = Double.parseDouble(valor);
+
+            if (!Double.isFinite(valorNumerico)) {
+                return false;
+            }
+
+            sensor.setValor(valorNumerico);
+            return true;
+
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     private boolean campoVacio(String campo) {
         return campo == null || campo.isBlank();
     }

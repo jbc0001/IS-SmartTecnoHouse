@@ -1,19 +1,15 @@
-
 name: Integracion Continua
 
 on:
   push:
-    branches:
-      - main
-      - develop
   pull_request:
     branches:
       - main
       - develop
 
 jobs:
-  build:
-    name: Compilacion y pruebas
+  analisis-estatico:
+    name: Analisis estatico - Checkstyle
     runs-on: ubuntu-latest
 
     steps:
@@ -27,5 +23,31 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Ejecutar pruebas y verificaciones
-        run: mvn -B clean verify
+      - name: Ejecutar analisis estatico
+        run: mvn -B checkstyle:check
+
+  pruebas-unitarias:
+    name: Pruebas unitarias - JUnit
+    needs: analisis-estatico
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Ejecutar pruebas unitarias
+        run: mvn -B clean test
+
+      - name: Guardar informe de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-pruebas-junit
+          path: target/surefire-reports/
